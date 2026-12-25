@@ -1,47 +1,56 @@
-import { projects } from '../data/projects'
+import { useState } from 'react'
+import { featuredProjects, moreProjects } from '../data/projects'
 import styles from './Work.module.css'
-import shared from '../styles/shared.module.css'
 
-const Work = ({ onProjectSelect }) => {
-    const swatchClassMap = {
-        'gradient-blue-green': styles.gradientBlueGreen,
-        'gradient-pink-red': styles.gradientPinkRed,
-    }
+const Preview = ({ project }) => {
+    const [isLive, setIsLive] = useState(false)
 
     return (
-        <section className={shared.section} id="work">
-            <div className={`${shared.sectionTitle} reveal`}>
-                <div>
-                    <h2>Selected work</h2>
-                    <p>Web applications and projects built with React, Next.js, and modern tools.</p>
-                </div>
-                <a className={`${shared.btn} ${shared.btnGhost}`} href="#contact">Get in touch</a>
+        <div className={styles.preview}>
+            <div className={`${styles.frame} ${isLive ? styles.frameLive : ''}`}>
+                {isLive ? (
+                    <iframe src={project.url} title={`${project.title}, live site`} />
+                ) : (
+                    <img src={project.image} alt={project.imageAlt} width="1440" height="810" loading="lazy" />
+                )}
             </div>
-            <div className={`${styles.grid} ${styles.projects}`}>
-                {projects.map((project) => (
-                    <article key={project.id} className={`${styles.projectCard} reveal`}>
-                        <div className={styles.projectTag}>
-                            <div className={`${styles.projectSwatch} ${swatchClassMap[project.tagClass] || ''}`}></div>
-                            {project.tag}
-                        </div>
-                        <h3>{project.title}</h3>
-                        <p>{project.description}</p>
-                        <div className={shared.pillRow}>
-                            {project.pills.map((pill, idx) => (
-                                <span key={idx} className={shared.pill}>{pill}</span>
-                            ))}
-                        </div>
-                        <button
-                            className={`${shared.btn} ${shared.btnGhost}`}
-                            onClick={() => onProjectSelect(project.id)}
-                        >
-                            View case
-                        </button>
-                    </article>
-                ))}
+            <div className="actions">
+                {project.embed && (
+                    <button className="btn" type="button" onClick={() => setIsLive(!isLive)}>
+                        {isLive ? 'Close live site' : 'Try it here'}
+                    </button>
+                )}
+                <a className="btn" href={project.url} target="_blank" rel="noopener noreferrer">Visit site</a>
             </div>
-        </section>
+        </div>
     )
 }
+
+const Work = () => (
+    <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title" className={styles.title}>Recent work</h2>
+        {featuredProjects.map((project) => (
+            <article key={project.id} className={`${styles.band} ${styles[project.tone]}`}>
+                <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <p className={styles.tech}>{project.tech}</p>
+                </div>
+                <Preview project={project} />
+            </article>
+        ))}
+        <div className={styles.more}>
+            {moreProjects.map((project) => (
+                <article key={project.id}>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    {project.link && (
+                        <a href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label}</a>
+                    )}
+                </article>
+            ))}
+        </div>
+    </section>
+)
 
 export default Work

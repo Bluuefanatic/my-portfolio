@@ -1,39 +1,36 @@
 import styles from './Hero.module.css'
-import shared from '../styles/shared.module.css'
 
-const Hero = ({ profile }) => {
-    return (
-        <section className={styles.hero}>
-            <div className={`${styles.heroText} reveal`}>
-                <p className={shared.pill}>{profile.role}</p>
-                <h1>{profile.headline}</h1>
+// Decorative: a form drawn like a measured design spec.
+const SpecCard = () => (
+    <div className={styles.spec} role="img" aria-label="A visit booking form marked up with design measurements">
+        <div className={styles.across}><i />440<i /></div>
+        <div className={styles.card}>
+            <div className={styles.cardTop}><b>Schedule a visit</b><em>Fast Lane</em></div>
+            <div className={styles.field}>Visitor<span>Ada Example</span></div>
+            <div className={styles.pair}>
+                <div className={styles.field}>Date<span>12 Jan</span></div>
+                <div className={styles.field}>Host<span>You</span></div>
+            </div>
+            <div className={styles.send}>Send invite</div>
+        </div>
+        <div className={styles.down}><i />336<i /></div>
+    </div>
+)
+
+const Hero = ({ profile }) => (
+    <section className={styles.hero}>
+        <h1>{profile.headline}</h1>
+        <div className={styles.lower}>
+            <div className={styles.text}>
                 <p>{profile.intro}</p>
-                <div className={shared.heroCta}>
-                    <a className={`${shared.btn} ${shared.btnPrimary}`} href="#contact">Start a project</a>
-                    <a className={`${shared.btn} ${shared.btnGhost}`} href="#work">View case studies</a>
+                <div className="actions">
+                    <a className="btn btnSolid" href="#contact">Start a project</a>
+                    <a className="btn" href={profile.resumeUrl} download="Joel-Iziren-CV.pdf">Download CV</a>
                 </div>
             </div>
-            <div className={`${styles.heroCard} reveal`}>
-                <div className={styles.stat}>
-                    <h3>{profile.statYears}</h3>
-                    <span>Professional experience</span>
-                </div>
-                <div className={styles.stat}>
-                    <h3>{profile.statLaunches}</h3>
-                    <span>Completed projects</span>
-                </div>
-                <div className={styles.stat}>
-                    <h3>{profile.statTeams}</h3>
-                    <span>Team collaborations</span>
-                </div>
-                <div className={shared.pillRow}>
-                    <span className={shared.pill}>React & Next.js</span>
-                    <span className={shared.pill}>Tailwind CSS</span>
-                    <span className={shared.pill}>Testing</span>
-                </div>
-            </div>
-        </section>
-    )
-}
+            <SpecCard />
+        </div>
+    </section>
+)
 
 export default Hero

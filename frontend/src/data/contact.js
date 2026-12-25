@@ -1,8 +1,6 @@
 export const contactInfo = {
-    projectIntakeTitle: 'Project intake',
-    projectIntakeDescription:
-        "Share a few details and I will respond within 48 hours. If you'd rather email, use the button above.",
-    projectIntakePills: ['Frontend development', 'React/Next.js', 'QA & Testing'],
+    title: 'Let’s talk',
+    description: 'Have a role or a project in mind? Send a few details, or email me directly.',
     projectTypes: [
         { value: '', label: 'Select one' },
         { value: 'Web application', label: 'Web application' },
@@ -17,6 +15,4 @@ export const contactInfo = {
         { value: '$50k-$100k', label: '$50k-$100k' },
         { value: '$100k+', label: '$100k+' },
     ],
-    ctaTitle: "Let's build something together.",
-    ctaDescription: 'Open for frontend development projects, collaboration, and freelance opportunities.',
 }

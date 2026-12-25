@@ -1,54 +1,24 @@
 :root {
-  --ink: #151316;
-  --paper: #f6f0e6;
-  --surface: rgba(255, 255, 255, 0.96);
-  --surface-soft: #f8f3ea;
-  --surface-border: rgba(21, 19, 22, 0.08);
-  --surface-muted: rgba(11, 75, 90, 0.1);
-  --interactive-hover: rgba(21, 19, 22, 0.06);
-  --accent: #ff6a3d;
-  --accent-dark: #c8481d;
-  --ocean: #0b4b5a;
-  --sun: #f7b84b;
-  --muted: rgba(21, 19, 22, 0.65);
-  --glass: rgba(255, 255, 255, 0.6);
-
-  --shadow-lg: 0 30px 60px rgba(16, 14, 18, 0.18);
-  --shadow-md: 0 16px 32px rgba(16, 14, 18, 0.12);
-  --shadow-sm: 0 12px 30px rgba(16, 14, 18, 0.1);
-
-  --radius-lg: 24px;
-  --radius-md: 14px;
-  --radius-sm: 12px;
-  --radius-pill: 999px;
-
-  --space-page-x: 24px;
-  --space-hero-top: 80px;
-  --space-section-y: 80px;
-
-  --max-content-width: 1120px;
-
-  --bp-md: 860px;
-  --bp-sm: 600px;
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #20100a;
+  --hero: #ff6a3d;
+  --hero-ink: #20100a;
+  --sun: #ffd23f;
+  --sky: #b9d4ff;
+  --field-border: #8a6f63;
+  --error: #b3121d;
+  --gutter: max(16px, 4vw);
 }
 
-/* Dark mode theme */
 [data-theme="dark"] {
-  --ink: #f6f0e6;
-  --paper: #0d0b10;
-  --surface: rgba(24, 21, 30, 0.96);
-  --surface-soft: rgba(255, 255, 255, 0.06);
-  --surface-border: rgba(246, 240, 230, 0.12);
-  --surface-muted: rgba(26, 143, 160, 0.16);
-  --interactive-hover: rgba(255, 255, 255, 0.08);
-  --accent: #ff7f52;
-  --accent-dark: #ffa070;
-  --ocean: #1a8fa0;
-  --sun: #f5d374;
-  --muted: rgba(246, 240, 230, 0.65);
-  --glass: rgba(13, 11, 16, 0.6);
-
-  --shadow-lg: 0 30px 60px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 16px 32px rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.2);
+  color-scheme: dark;
+  --paper: #170b07;
+  --ink: #fff3ec;
+  --hero: #35160b;
+  --hero-ink: #ff9270;
+  --sun: #4d3a00;
+  --sky: #17315f;
+  --field-border: #a98d80;
+  --error: #ff9a9a;
 }

@@ -1,27 +1,33 @@
 import { experience } from '../data/experience'
+import { skills } from '../data/skills'
 import styles from './Experience.module.css'
-import shared from '../styles/shared.module.css'
 
-const Experience = () => {
-    return (
-        <section className={shared.section} id="experience">
-            <div className={`${shared.sectionTitle} reveal`}>
-                <div>
-                    <h2>Experience</h2>
-                    <p>Professional journey building web applications and learning software engineering fundamentals.</p>
-                </div>
-            </div>
-            <div className={styles.timeline}>
-                {experience.map((item) => (
-                    <div key={item.id} className={`${styles.timelineItem} reveal`}>
-                        <h3>{item.title}</h3>
-                        <span>{item.period}</span>
-                        <p>{item.description}</p>
+const Experience = ({ profile }) => (
+    <section className={styles.section} id="experience" aria-labelledby="experience-title">
+        <div className={styles.intro}>
+            <h2 id="experience-title">Where I have worked</h2>
+            <dl>
+                {skills.map((group) => (
+                    <div key={group.id}>
+                        <dt>{group.title}</dt>
+                        <dd>{group.items}</dd>
                     </div>
                 ))}
-            </div>
-        </section>
-    )
-}
+            </dl>
+            <a className="btn" href={profile.resumeUrl} download="Joel-Iziren-CV.pdf">Download CV</a>
+        </div>
+        <div>
+            {experience.map((item) => (
+                <article key={item.id} className={styles.row}>
+                    <h3>{item.place}</h3>
+                    <div>
+                        <p><strong>{item.role}</strong><br />{item.period}</p>
+                        {item.description && <p>{item.description}</p>}
+                    </div>
+                </article>
+            ))}
+        </div>
+    </section>
+)
 
 export default Experience

@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { contactInfo } from '../data/contact'
 import styles from './Contact.module.css'
-import shared from '../styles/shared.module.css'
 
 const Contact = ({ profile }) => {
     const [formData, setFormData] = useState({
@@ -75,114 +74,95 @@ const Contact = ({ profile }) => {
     }
 
     return (
-        <section className={shared.section} id="contact">
-            <div className={`${styles.ctaBand} reveal`}>
-                <div>
-                    <h3>{contactInfo.ctaTitle}</h3>
-                    <p>{contactInfo.ctaDescription}</p>
-                </div>
-                <div className={shared.heroCta}>
-                    <a className={`${shared.btn} ${shared.btnPrimary}`} href={`mailto:${profile.email}`}>Email me</a>
-                    <a className={`${shared.btn} ${shared.btnGhost}`} href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                        <img src="/linkedin.svg" alt="LinkedIn" className={styles.socialIcon} />
-                        LinkedIn
-                    </a>
+        <section className={styles.contact} id="contact" aria-labelledby="contact-title">
+            <div>
+                <h2 id="contact-title">{contactInfo.title}</h2>
+                <p>{contactInfo.description}</p>
+                <div className="actions">
+                    <a className="btn btnSolid" href={`mailto:${profile.email}`}>{profile.email}</a>
                 </div>
             </div>
-            <div className={styles.contactGrid}>
-                <div className={`${styles.contactCard} reveal`}>
-                    <h3>{contactInfo.projectIntakeTitle}</h3>
-                    <p>{contactInfo.projectIntakeDescription}</p>
-                    <div className={shared.pillRow}>
-                        {contactInfo.projectIntakePills.map((pill, idx) => (
-                            <span key={idx} className={shared.pill}>{pill}</span>
+            <form className={styles.contactForm} onSubmit={handleSubmit}>
+                <div className={`${styles.field} ${errors.name ? styles.fieldInvalid : ''}`}>
+                    <label htmlFor="name">Full name</label>
+                    <input
+                        className={styles.input}
+                        id="name"
+                        name="name"
+                        type="text"
+                        placeholder="Jane Appleseed"
+                        value={formData.name}
+                        onChange={handleChange}
+                        required
+                    />
+                    {errors.name && <span className={styles.errorMsg}>{errors.name}</span>}
+                </div>
+                <div className={`${styles.field} ${errors.email ? styles.fieldInvalid : ''}`}>
+                    <label htmlFor="email">Email address</label>
+                    <input
+                        className={styles.input}
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder="jane@email.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                    />
+                    {errors.email && <span className={styles.errorMsg}>{errors.email}</span>}
+                </div>
+                <div className={`${styles.field} ${errors.type ? styles.fieldInvalid : ''}`}>
+                    <label htmlFor="type">Project type</label>
+                    <select
+                        className={styles.select}
+                        id="type"
+                        name="type"
+                        value={formData.type}
+                        onChange={handleChange}
+                        required
+                    >
+                        {contactInfo.projectTypes.map((option, idx) => (
+                            <option key={idx} value={option.value}>{option.label}</option>
                         ))}
+                    </select>
+                    {errors.type && <span className={styles.errorMsg}>{errors.type}</span>}
+                </div>
+                <div className={`${styles.field} ${errors.budget ? styles.fieldInvalid : ''}`}>
+                    <label htmlFor="budget">Budget range</label>
+                    <select
+                        className={styles.select}
+                        id="budget"
+                        name="budget"
+                        value={formData.budget}
+                        onChange={handleChange}
+                        required
+                    >
+                        {contactInfo.budgetRanges.map((option, idx) => (
+                            <option key={idx} value={option.value}>{option.label}</option>
+                        ))}
+                    </select>
+                    {errors.budget && <span className={styles.errorMsg}>{errors.budget}</span>}
+                </div>
+                <div className={`${styles.field} ${errors.message ? styles.fieldInvalid : ''}`}>
+                    <label htmlFor="message">Project details</label>
+                    <textarea
+                        className={styles.textarea}
+                        id="message"
+                        name="message"
+                        placeholder="Tell me about your goals, timeline, and team."
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                    ></textarea>
+                    {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
+                </div>
+                <button className="btn btnSolid" type="submit">Send inquiry</button>
+                {statusMessage && (
+                    <div className={styles.formSuccess} role="status" aria-live="polite">
+                        {statusMessage}
                     </div>
-                </div>
-                <div className={`${styles.contactCard} reveal`}>
-                    <form className={styles.contactForm} onSubmit={handleSubmit}>
-                        <div className={`${styles.field} ${errors.name ? styles.fieldInvalid : ''}`}>
-                            <label htmlFor="name">Full name</label>
-                            <input
-                                className={styles.input}
-                                id="name"
-                                name="name"
-                                type="text"
-                                placeholder="Jane Appleseed"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                            />
-                            {errors.name && <span className={styles.errorMsg}>{errors.name}</span>}
-                        </div>
-                        <div className={`${styles.field} ${errors.email ? styles.fieldInvalid : ''}`}>
-                            <label htmlFor="email">Email address</label>
-                            <input
-                                className={styles.input}
-                                id="email"
-                                name="email"
-                                type="email"
-                                placeholder="jane@email.com"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                            />
-                            {errors.email && <span className={styles.errorMsg}>{errors.email}</span>}
-                        </div>
-                        <div className={`${styles.field} ${errors.type ? styles.fieldInvalid : ''}`}>
-                            <label htmlFor="type">Project type</label>
-                            <select
-                                className={styles.select}
-                                id="type"
-                                name="type"
-                                value={formData.type}
-                                onChange={handleChange}
-                                required
-                            >
-                                {contactInfo.projectTypes.map((option, idx) => (
-                                    <option key={idx} value={option.value}>{option.label}</option>
-                                ))}
-                            </select>
-                            {errors.type && <span className={styles.errorMsg}>{errors.type}</span>}
-                        </div>
-                        <div className={`${styles.field} ${errors.budget ? styles.fieldInvalid : ''}`}>
-                            <label htmlFor="budget">Budget range</label>
-                            <select
-                                className={styles.select}
-                                id="budget"
-                                name="budget"
-                                value={formData.budget}
-                                onChange={handleChange}
-                                required
-                            >
-                                {contactInfo.budgetRanges.map((option, idx) => (
-                                    <option key={idx} value={option.value}>{option.label}</option>
-                                ))}
-                            </select>
-                            {errors.budget && <span className={styles.errorMsg}>{errors.budget}</span>}
-                        </div>
-                        <div className={`${styles.field} ${errors.message ? styles.fieldInvalid : ''}`}>
-                            <label htmlFor="message">Project details</label>
-                            <textarea
-                                className={styles.textarea}
-                                id="message"
-                                name="message"
-                                placeholder="Tell me about your goals, timeline, and team."
-                                value={formData.message}
-                                onChange={handleChange}
-                                required
-                            ></textarea>
-                            {errors.message && <span className={styles.errorMsg}>{errors.message}</span>}
-                        </div>
-                        <button className={`${shared.btn} ${shared.btnPrimary}`} type="submit">Send inquiry</button>
-                        {statusMessage && (
-                            <div className={styles.formSuccess} role="status" aria-live="polite">
-                                {statusMessage}
-                            </div>
-                        )}
-                    </form>
-                </div>
-            </div>
+                )}
+            </form>
         </section>
     )
 }

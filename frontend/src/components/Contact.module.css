@@ -1,115 +1,75 @@
-.ctaBand {
-  background: linear-gradient(135deg, var(--ocean), rgba(11, 75, 90, 0.7));
-  color: var(--paper);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: var(--shadow-lg);
-  transition: background 0.3s ease, color 0.3s ease;
-}
-
-.ctaBand h3 {
-  margin: 0;
-  font-size: 1.8rem;
-  font-family: "DM Serif Display", serif;
-}
-
-.socialIcon {
-  width: 20px;
-  height: 20px;
-}
-
-.contactGrid {
+.contact {
+  background: var(--hero);
+  color: var(--hero-ink);
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-  margin-top: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 48px 72px;
 }
 
-.contactCard {
-  background: var(--paper);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-lg);
-  transition: background 0.3s ease;
+.contact h2 {
+  margin: 0 0 24px;
+  font-size: clamp(64px, 11vw, 180px);
+  line-height: 0.86;
+  font-weight: 900;
+  font-stretch: 70%;
+}
+
+.contact p {
+  margin: 0 0 28px;
+  max-width: 440px;
+  font-size: 21px;
 }
 
 .contactForm {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: clamp(20px, 3vw, 36px);
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: 6px;
 }
 
-.field label {
-  font-weight: 600;
-}
+.field label { font-weight: 600; }
 
 .input,
 .select,
 .textarea {
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--muted);
-  font-family: inherit;
-  font-size: 0.95rem;
-  background: rgba(21, 19, 22, 0.05);
-  color: var(--ink);
-  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-.select {
-  background-color: var(--surface);
-  color-scheme: light dark;
-}
-
-[data-theme="dark"] .input,
-[data-theme="dark"] .select,
-[data-theme="dark"] .textarea {
-  background: rgba(246, 240, 230, 0.08);
-}
-
-[data-theme="dark"] .select {
-  background-color: var(--surface);
-}
-
-.select option {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
   background: var(--paper);
   color: var(--ink);
+  font: inherit;
 }
 
 .textarea {
-  min-height: 120px;
+  min-height: 130px;
   resize: vertical;
 }
 
 .fieldInvalid .input,
 .fieldInvalid .select,
 .fieldInvalid .textarea {
-  border-color: #e74c3c;
-  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15);
-  background: rgba(231, 76, 60, 0.1);
+  border: 2px solid var(--error);
 }
 
 .errorMsg {
-  color: #e74c3c;
-  font-size: 0.8rem;
-  display: block;
-  transition: color 0.3s ease;
+  color: var(--error);
+  font-size: 15px;
 }
 
-.formSuccess {
-  background: rgba(11, 75, 90, 0.15);
-  color: var(--ocean);
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  display: block;
-  transition: background 0.3s ease, color 0.3s ease;
+.formSuccess { font-weight: 600; }
+
+.contactForm button {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }

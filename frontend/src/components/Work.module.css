@@ -1,56 +1,81 @@
-.grid {
+.title {
+  margin: 0;
+  padding: 28px var(--gutter);
+  font-size: 24px;
+}
+
+.band {
+  padding: clamp(40px, 5vw, 72px) var(--gutter);
   display: grid;
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 36px 56px;
+  align-items: center;
 }
 
-.projects {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+.sun { background: var(--sun); }
+.sky { background: var(--sky); }
+
+.band h3 {
+  margin: 0 0 18px;
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 0.92;
+  font-weight: 900;
+  font-stretch: 75%;
 }
 
-.projectCard {
-  background: var(--surface);
-  padding: 22px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-lg);
+.band p {
+  margin: 0 0 16px;
+  max-width: 540px;
+}
+
+.band .tech { font-weight: 700; }
+
+.preview {
   display: grid;
   gap: 16px;
-  transition: transform 0.3s ease;
 }
 
-.projectCard:hover {
-  transform: translateY(-6px);
+.frame {
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--paper);
+  aspect-ratio: 16 / 9;
 }
 
-.projectTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--ocean);
-  font-weight: 600;
+.frameLive {
+  aspect-ratio: auto;
+  height: min(620px, 80vh);
 }
 
-.projectSwatch {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--sun), var(--accent));
+.frame img,
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  object-position: top;
 }
 
-.gradientBlueGreen {
-  background: linear-gradient(135deg, #8fd3f4, #84fab0);
+.more {
+  padding: clamp(40px, 5vw, 72px) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 40px;
 }
 
-.gradientPinkRed {
-  background: linear-gradient(135deg, #f093fb, #f5576c);
+.more h3 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 900;
+  font-stretch: 75%;
 }
 
-.projectCard h3 {
-  margin: 0;
-}
+.more p { margin: 0 0 10px; }
 
-.projectCard p {
-  margin: 0;
-  color: var(--muted);
+.more a {
+  display: inline-block;
+  padding: 10px 0;
+  font-weight: 700;
 }
-

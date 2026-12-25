@@ -6,8 +6,11 @@ const Footer = ({ profile }) => {
 
     return (
         <footer className={styles.footer}>
-            <span>{profile.location}</span>
-            <span>© <span id="year">{currentYear}</span> {profile.name}. All rights reserved.</span>
+            <span>© {currentYear} {profile.name}, {profile.location}</span>
+            <span className={styles.links}>
+                <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </span>
         </footer>
     )
 }

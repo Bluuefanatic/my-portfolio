@@ -3,30 +3,18 @@ import { useTheme } from '../contexts/ThemeContext'
 
 const Header = ({ profile }) => {
     const { theme, toggleTheme } = useTheme()
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
     return (
         <header className={styles.header}>
-            <nav className={styles.nav}>
-                <div className={styles.brand}>
-                    <div className={styles.brandBadge}>JI</div>
-                    <span>{profile.name}</span>
-                </div>
-                <div className={styles.navLinks}>
-                    <a href="#work">Work</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#resume">Resume</a>
-                    <a href="#contact">Contact</a>
-                    <button
-                        className={styles.themeToggle}
-                        onClick={toggleTheme}
-                        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                    >
-                        {theme === 'dark' ? '☀️' : '🌙'}
-                    </button>
-                </div>
+            <a className={styles.name} href="#main">{profile.name}</a>
+            <nav className={styles.nav} aria-label="Main">
+                <a href="#work">Work</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+                <button type="button" onClick={toggleTheme} aria-label={`Switch to ${nextTheme} mode`}>
+                    {nextTheme === 'dark' ? 'Dark' : 'Light'}
+                </button>
             </nav>
         </header>
     )

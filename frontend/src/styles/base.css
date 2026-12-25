@@ -1,45 +1,66 @@
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: Archivo, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
   color: var(--ink);
-  background-color: var(--paper);
-  background-image: 
-    radial-gradient(circle at top left, rgba(255, 215, 160, 0.6), transparent 55%),
-    radial-gradient(circle at 80% 10%, rgba(135, 199, 224, 0.45), transparent 55%),
-    linear-gradient(180deg, #fef9f1 0%, #f0e6d5 65%, #f6f0e6 100%);
-  min-height: 100vh;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--paper);
+  overflow-x: clip;
 }
 
-[data-theme="dark"] body {
-  background-image: 
-    radial-gradient(circle at top left, rgba(51, 20, 10, 0.4), transparent 55%),
-    radial-gradient(circle at 80% 10%, rgba(15, 40, 50, 0.3), transparent 55%),
-    linear-gradient(180deg, #1a1620 0%, #0f0d14 65%, #0d0b10 100%);
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
 
-a {
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 24px;
+  border: 2px solid currentColor;
+  border-radius: 99px;
+  background: transparent;
   color: inherit;
+  font: inherit;
+  font-weight: 700;
   text-decoration: none;
+  cursor: pointer;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+.btn:hover { text-decoration: underline; }
+
+.btnSolid {
+  background: var(--hero-ink);
+  border-color: var(--hero-ink);
+  color: var(--hero);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: all 0.7s ease;
+:root:not([data-theme="dark"]) .btnSolid { color: #fff; }
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.skipLink:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  padding: 10px 16px;
+  background: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

@@ -1,12 +1,15 @@
 .footer {
-  max-width: var(--max-content-width);
-  margin: 60px auto 40px;
-  padding: 0 var(--space-page-x);
-  color: var(--muted);
+  padding: 20px var(--gutter);
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 4px 32px;
+  align-items: center;
   justify-content: space-between;
-  position: relative;
-  z-index: 2;
 }
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links a { padding: 10px 0; }

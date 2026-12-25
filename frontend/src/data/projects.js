@@ -1,41 +1,55 @@
-export const projects = [
+// Large colour bands. `embed: true` lets visitors open the live page in place;
+// the site must allow framing (no X-Frame-Options / frame-ancestors block).
+export const featuredProjects = [
     {
-        id: 1,
-        tag: 'Blockchain Systems',
-        tagClass: '',
-        title: 'Bitcoin Chain Analysis Suite',
-        description: 'Low-level Bitcoin transaction parser and chain analysis engine with data visualization dashboard.',
-        pills: ['Bitcoin', 'Systems', 'Data Analysis'],
-        summary: 'Built a Bitcoin transaction parser to decode raw blockchain data from blk.dat, rev.dat, and xor.dat files without external APIs. Implemented PSBT builder and chain analysis engine with heuristics.',
-        role: 'Backend & Systems Engineer',
-        duration: '1 month',
-        impact: 'Processed multi-block datasets with transaction classification (payments, CoinJoins, consolidations) and reproducible analysis reports.',
-        highlights: ['Raw blockchain parsing', 'PSBT transaction builder', 'CoinJoin detection heuristics', 'Fee validation (vsize, witness)', 'Interactive web dashboard', 'JSON + Markdown reports'],
+        id: 'chicken-republic',
+        title: 'Chicken Republic',
+        description:
+            'Corporate site for the Food Concepts restaurant brands, built from Figma. Editors manage brand stories, investor pages and more through a CMS.',
+        tech: 'Next.js, TypeScript, Payload CMS, Playwright',
+        url: 'https://food-concepts-website.vercel.app/chicken-republic',
+        image: '/projects/chicken-republic.jpg',
+        imageAlt: 'Chicken Republic home page with the headline Good food. Great moments. Every time.',
+        embed: true,
+        tone: 'sun',
     },
     {
-        id: 2,
-        tag: 'Fullstack Web App',
-        tagClass: '',
+        id: 'mecic',
+        title: 'MECIC product site',
+        description:
+            'The public site for MarketEdge’s CRM, rebuilt from a new Figma: landing, pricing, demo booking and a page for each product module, then a responsive and accessibility pass.',
+        tech: 'React, TypeScript, design tokens',
+        url: 'https://market-edge-crm.vercel.app/product',
+        image: '/projects/mecic.jpg',
+        imageAlt: 'MECIC landing page with the headline The CRM Built for African Enterprise Growth',
+        embed: false,
+        tone: 'sky',
+    },
+]
+
+export const moreProjects = [
+    {
+        id: 'edgevisit',
+        title: 'EdgeVisit',
+        description:
+            'Visitor management. I worked on Fast Lane scheduling, so staff can fast-track a guest while booking the visit.',
+    },
+    {
+        id: 'safehome',
+        title: 'SafeHome',
+        description:
+            'Member management, admin dashboards, profile settings and subscription screens on shared theme tokens.',
+    },
+    {
+        id: 'bitcoin',
+        title: 'Bitcoin block analysis',
+        description: 'An interactive interface for exploring block data, transaction patterns and generated reports.',
+        link: { href: 'https://chain-analysis-black.vercel.app', label: 'Open the live demo' },
+    },
+    {
+        id: 'amber-alert',
         title: 'Amber Alert PRO',
-        description: 'Web application for reporting missing persons and sending real-time alerts.',
-        pills: ['React', 'Next.js', 'Node.js'],
-        summary: 'Developed a web application for reporting missing persons and sending real-time alerts with location-based features.',
-        role: 'Frontend Developer',
-        duration: '3 months',
-        impact: 'Reduced input errors by 20% with Formik validation and improved UI consistency.',
-        highlights: ['React components', 'Formik validation', 'Google Maps API', 'Firebase Auth', 'Tailwind CSS'],
-    },
-    {
-        id: 3,
-        tag: 'Testing & QA',
-        tagClass: 'gradient-pink-red',
-        title: 'Automated Testing Suite',
-        description: 'End-to-end testing implementation for web and mobile applications.',
-        pills: ['Cypress', 'Appium', 'JMeter'],
-        summary: 'Implemented automated frontend and backend testing with Cypress, Appium, and JMeter for web and mobile apps.',
-        role: 'QA Engineer',
-        duration: 'Ongoing',
-        impact: 'Improved test coverage and reduced manual testing time.',
-        highlights: ['Cypress E2E tests', 'Appium mobile testing', 'Performance testing with JMeter'],
+        description: 'A team-built app for reporting missing persons. I worked on its pages, forms and shared components.',
+        link: { href: 'https://github.com/Bluuefanatic/Amber-alert_PRO', label: 'View the code' },
     },
 ]

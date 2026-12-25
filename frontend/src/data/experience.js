@@ -1,23 +1,31 @@
 export const experience = [
     {
-        id: 1,
-        title: 'Backend & Systems Engineer · Summer of Bitcoin Challenge 2026',
-        period: 'February - March 2026',
+        id: 'marketedge',
+        place: 'MarketEdge Advisory',
+        role: 'Frontend Developer',
+        period: 'Aug 2026 to present',
         description:
-            'Built Bitcoin transaction parser for raw blockchain data (blk.dat, rev.dat, xor.dat). Implemented PSBT builder, chain analysis engine with heuristics (CoinJoin detection, change detection, address reuse), and web dashboard for transaction visualization.',
+            'React and TypeScript interfaces built from Figma: reusable components, dark mode and accessibility across dashboard, member, settings and subscription features.',
     },
     {
-        id: 2,
-        title: 'Software Engineering Intern · ALX Software Engineering Program',
-        period: 'Sept 2023 - Nov 2024',
-        description:
-            'Intensive full-stack bootcamp covering frontend development, backend fundamentals, and automated testing. Built production-style applications with React, Next.js, Tailwind CSS. Implemented form validation with Formik and learned Cypress, Appium, and JMeter testing frameworks.',
+        id: 'alerzo',
+        place: 'Alerzo',
+        role: 'Frontend Developer',
+        period: 'Apr 2025 to Jun 2026',
+        description: 'Responsive dashboards and user-facing features in React and Vue.js, connected to REST APIs.',
     },
     {
-        id: 3,
-        title: 'Computer Science Student · University of Abuja',
-        period: '2018 - 2022',
-        description:
-            'Completed BSc in Computer Science with focus on data structures, algorithms, and computer networks. Built foundation in systems thinking and computational problem-solving.',
+        id: 'alx',
+        place: 'ALX',
+        role: 'Software Engineering Intern, Frontend',
+        period: 'Sep 2023 to Nov 2024',
+        description: 'Application pages and reusable components in React, Next.js and Tailwind CSS, with Formik forms.',
+    },
+    {
+        id: 'abuja',
+        place: 'University of Abuja',
+        role: 'BSc Computer Science',
+        period: '2022',
+        description: '',
     },
 ]

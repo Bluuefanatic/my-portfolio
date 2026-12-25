@@ -1,16 +1,54 @@
-.timeline {
-    display: grid;
-    gap: 16px;
+.section {
+  background: #20100a;
+  color: #fff;
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 56px 72px;
 }
 
-.timelineItem {
-    background: var(--surface);
-    border-radius: var(--radius-md);
-    padding: 18px;
-    box-shadow: var(--shadow-sm);
+.intro h2 {
+  margin: 0 0 32px;
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 0.92;
+  font-weight: 900;
+  font-stretch: 75%;
 }
 
-.timelineItem span {
-    font-size: 0.85rem;
-    color: var(--muted);
+.intro dl {
+  margin: 0 0 32px;
+  display: grid;
+  gap: 18px;
+  max-width: 480px;
 }
+
+.intro dt { font-weight: 700; }
+
+.intro dd {
+  margin: 0;
+  color: #f3dcd2;
+}
+
+.row {
+  padding: 24px 0;
+  border-top: 2px solid #ff6a3d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.row h3 {
+  flex: 1 1 180px;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.row div { flex: 2 1 260px; }
+
+.row p {
+  margin: 0 0 10px;
+  color: #f3dcd2;
+}
+
+.row strong { color: #fff; }
