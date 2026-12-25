@@ -4,6 +4,9 @@ import validator from 'validator'
 // Initialize email transporter
 let transporter = null
 
+// Any Vercel deployment counts, so a wrong NODE_ENV cannot switch on test mode there
+const isProduction = () => process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
+
 const maskEmail = (email) => {
   if (!email || !email.includes('@')) {
     return 'unset'
@@ -20,7 +23,7 @@ const initializeEmailTransporter = () => {
   const emailPass = process.env.EMAIL_PASS
 
   // In development, use test account
-  if (process.env.NODE_ENV !== 'production' && !emailUser) {
+  if (!isProduction() && !emailUser) {
     return null // Will use test mode
   }
 
@@ -40,19 +43,19 @@ const initializeEmailTransporter = () => {
 
 const sendContactEmail = async (contactData) => {
   // Initialize transporter if not already done
-  if (!transporter && process.env.NODE_ENV === 'production') {
+  if (!transporter && isProduction()) {
     initializeEmailTransporter()
   }
 
   const { name, email, type, budget, message } = contactData
 
   // Never report success in production when nothing can be sent
-  if (!transporter && process.env.NODE_ENV === 'production') {
+  if (!transporter && isProduction()) {
     throw new Error('Email is not configured: set EMAIL_USER and EMAIL_PASS')
   }
 
   // Test mode: log and return success
-  if (process.env.NODE_ENV !== 'production') {
+  if (!isProduction()) {
     console.log('📧 [TEST MODE] Contact form email:', {
       to: process.env.CONTACT_EMAIL || 'izirenjoel@gmail.com',
       from: email,
@@ -64,9 +67,10 @@ const sendContactEmail = async (contactData) => {
 
   try {
     // Email to portfolio owner
-    await transporter.sendMail({
+    const recipient = process.env.CONTACT_EMAIL || 'izirenjoel@gmail.com'
+    const result = await transporter.sendMail({
       from: `Portfolio Contact <${process.env.EMAIL_USER}>`,
-      to: process.env.CONTACT_EMAIL || 'izirenjoel@gmail.com',
+      to: recipient,
       replyTo: email,
       // Subjects are plain text, so undo the HTML escaping
       subject: `New portfolio enquiry from ${validator.unescape(name)}`,
@@ -79,6 +83,8 @@ const sendContactEmail = async (contactData) => {
         <p>${message.replace(/\n/g, '<br>')}</p>
       `,
     })
+
+    console.log(`📧 Contact email accepted for ${maskEmail(recipient)}: ${result.response}`)
 
     // Auto-reply to user (optional)
     if (process.env.SEND_AUTO_REPLY === 'true') {
@@ -118,4 +124,4 @@ const verifyEmailConfiguration = async () => {
   }
 }
 
-export { sendContactEmail, initializeEmailTransporter, verifyEmailConfiguration }
+export { isProduction, sendContactEmail, initializeEmailTransporter, verifyEmailConfiguration }

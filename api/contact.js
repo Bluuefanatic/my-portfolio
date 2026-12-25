@@ -1,4 +1,4 @@
-import { sendContactEmail, initializeEmailTransporter, verifyEmailConfiguration } from '../backend/src/emailAdapter.js'
+import { isProduction, sendContactEmail, initializeEmailTransporter, verifyEmailConfiguration } from '../backend/src/emailAdapter.js'
 import { validateContactForm } from '../backend/src/validation.js'
 import { sanitizeContactForm } from '../backend/src/sanitization.js'
 
@@ -22,7 +22,7 @@ const isRateLimited = (ip) => {
 }
 
 const ensureEmailSetup = async () => {
-    if (process.env.NODE_ENV !== 'production' || emailInitAttempted) {
+    if (!isProduction() || emailInitAttempted) {
         return
     }
 
