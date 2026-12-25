@@ -4,6 +4,23 @@ import { sanitizeContactForm } from '../backend/src/sanitization.js'
 
 let emailInitAttempted = false
 
+// Basic spam limit. Memory is per serverless instance and resets when one is
+// recycled, so this slows abuse rather than guaranteeing a cap.
+const LIMIT = 5
+const WINDOW_MS = 60 * 60 * 1000
+const attempts = new Map()
+
+const isRateLimited = (ip) => {
+    const now = Date.now()
+    for (const [key, times] of attempts) {
+        if (now - times[times.length - 1] > WINDOW_MS) attempts.delete(key)
+    }
+    const recent = (attempts.get(ip) || []).filter((time) => now - time < WINDOW_MS)
+    if (recent.length >= LIMIT) return true
+    attempts.set(ip, [...recent, now])
+    return false
+}
+
 const ensureEmailSetup = async () => {
     if (process.env.NODE_ENV !== 'production' || emailInitAttempted) {
         return
@@ -42,8 +59,6 @@ export default async function handler(req, res) {
     }
 
     try {
-        await ensureEmailSetup()
-
         const rawData = parseBody(req)
         const validation = validateContactForm(rawData)
 
@@ -53,6 +68,17 @@ export default async function handler(req, res) {
                 details: validation.errors,
             })
         }
+
+        // Vercel sets this header itself, so callers cannot forge it
+        const ip = String(req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim()
+        if (isRateLimited(ip)) {
+            return res.status(429).json({
+                error: 'Too many messages',
+                message: 'Too many messages sent. Please try again in an hour or email me directly.',
+            })
+        }
+
+        await ensureEmailSetup()
 
         const sanitizedData = sanitizeContactForm(rawData)
 

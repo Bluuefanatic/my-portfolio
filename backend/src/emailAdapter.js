@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import validator from 'validator'
 
 // Initialize email transporter
 let transporter = null
@@ -45,8 +46,13 @@ const sendContactEmail = async (contactData) => {
 
   const { name, email, type, budget, message } = contactData
 
+  // Never report success in production when nothing can be sent
+  if (!transporter && process.env.NODE_ENV === 'production') {
+    throw new Error('Email is not configured: set EMAIL_USER and EMAIL_PASS')
+  }
+
   // Test mode: log and return success
-  if (!transporter || process.env.NODE_ENV !== 'production') {
+  if (process.env.NODE_ENV !== 'production') {
     console.log('📧 [TEST MODE] Contact form email:', {
       to: process.env.CONTACT_EMAIL || 'izirenjoel@gmail.com',
       from: email,
@@ -62,12 +68,13 @@ const sendContactEmail = async (contactData) => {
       from: `Portfolio Contact <${process.env.EMAIL_USER}>`,
       to: process.env.CONTACT_EMAIL || 'izirenjoel@gmail.com',
       replyTo: email,
-      subject: `New Project Inquiry from ${name}`,
+      // Subjects are plain text, so undo the HTML escaping
+      subject: `New portfolio enquiry from ${validator.unescape(name)}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>From:</strong> ${name} (${email})</p>
         <p><strong>Project Type:</strong> ${type}</p>
-        <p><strong>Budget:</strong> ${budget}</p>
+        <p><strong>Budget:</strong> ${budget || 'Not given'}</p>
         <p><strong>Message:</strong></p>
         <p>${message.replace(/\n/g, '<br>')}</p>
       `,
@@ -97,7 +104,7 @@ const sendContactEmail = async (contactData) => {
 
 const verifyEmailConfiguration = async () => {
   if (!transporter) {
-    console.warn('⚠️  Email transporter not configured. Contact form will work in test mode.')
+    console.warn('⚠️  Email transporter not configured. Contact form messages will fail to send.')
     return false
   }
 

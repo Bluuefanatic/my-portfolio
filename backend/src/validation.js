@@ -1,26 +1,29 @@
+import validator from 'validator'
+
 const contactSchema = {
   name: {
     required: true,
     minLength: 2,
     maxLength: 100,
-    pattern: /^[a-zA-Z\s'-]+$/,
-    error: 'Name must be 2-100 characters and contain only letters, spaces, hyphens, and apostrophes',
+    // Letters and accents from any alphabet, plus common name punctuation.
+    pattern: /^[\p{L}\p{M}\p{N} .,'’()-]+$/u,
+    error: 'Please enter a name of 2-100 characters without symbols',
   },
   email: {
     required: true,
     maxLength: 255,
-    pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    isValid: (value) => validator.isEmail(value),
     error: 'Please provide a valid email address',
   },
   type: {
     required: true,
-    enum: ['Web application', 'Frontend development', 'Component library', 'Testing & QA', 'React/Next.js', 'QA & Testing'],
-    error: 'Project type must be one of: Web application, Frontend development, Component library, Testing & QA, React/Next.js, QA & Testing',
+    enum: ['Job opportunity', 'Web application', 'Frontend development', 'Component library', 'Testing & QA', 'React/Next.js', 'QA & Testing'],
+    error: 'Please choose an option from the list',
   },
   budget: {
-    required: true,
-    enum: ['$10k-$25k', '$25k-$50k', '$50k-$100k', '$100k+'],
-    error: 'Budget must be one of: $10k-$25k, $25k-$50k, $50k-$100k, $100k+',
+    required: false,
+    enum: ['Under $1k', '$1k-$5k', '$5k-$10k', '$10k-$25k', '$25k-$50k', '$50k-$100k', '$100k+'],
+    error: 'Please choose a budget from the list',
   },
   message: {
     required: true,
@@ -35,16 +38,22 @@ const validateContactForm = (data) => {
 
   Object.keys(contactSchema).forEach((field) => {
     const rules = contactSchema[field]
-    const value = data[field]
+    const rawValue = data[field]
+    const value = typeof rawValue === 'string' ? rawValue.trim() : rawValue
 
     // Check required
-    if (rules.required && (!value || (typeof value === 'string' && value.trim() === ''))) {
+    if (rules.required && !value) {
       errors[field] = `${field.charAt(0).toUpperCase() + field.slice(1)} is required`
       return
     }
 
     // Skip other validations if field is empty and not required
     if (!value) return
+
+    if (typeof value !== 'string') {
+      errors[field] = rules.error
+      return
+    }
 
     // Check minLength
     if (rules.minLength && value.length < rules.minLength) {
@@ -60,6 +69,11 @@ const validateContactForm = (data) => {
 
     // Check pattern
     if (rules.pattern && !rules.pattern.test(value)) {
+      errors[field] = rules.error
+      return
+    }
+
+    if (rules.isValid && !rules.isValid(value)) {
       errors[field] = rules.error
       return
     }
