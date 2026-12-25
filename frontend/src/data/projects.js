@@ -1,5 +1,6 @@
-// Large colour bands. `embed: true` lets visitors open the live page in place;
-// the site must allow framing (no X-Frame-Options / frame-ancestors block).
+// Large colour bands, previewed in place with no outbound link.
+// `embedUrl` opens the live page in a frame (the site must allow framing);
+// `fullImage` opens a scrollable capture for sites that block framing.
 export const featuredProjects = [
     {
         id: 'chicken-republic',
@@ -7,10 +8,9 @@ export const featuredProjects = [
         description:
             'Corporate site for the Food Concepts restaurant brands, built from Figma. Editors manage brand stories, investor pages and more through a CMS.',
         tech: 'Next.js, TypeScript, Payload CMS, Playwright',
-        url: 'https://food-concepts-website.vercel.app/chicken-republic',
+        embedUrl: 'https://food-concepts-website.vercel.app/chicken-republic',
         image: '/projects/chicken-republic.jpg',
         imageAlt: 'Chicken Republic home page with the headline Good food. Great moments. Every time.',
-        embed: true,
         tone: 'sun',
     },
     {
@@ -19,10 +19,9 @@ export const featuredProjects = [
         description:
             'The public site for MarketEdge’s CRM, rebuilt from a new Figma: landing, pricing, demo booking and a page for each product module, then a responsive and accessibility pass.',
         tech: 'React, TypeScript, design tokens',
-        url: 'https://market-edge-crm.vercel.app/product',
+        fullImage: '/projects/mecic-full.webp',
         image: '/projects/mecic.jpg',
         imageAlt: 'MECIC landing page with the headline The CRM Built for African Enterprise Growth',
-        embed: false,
         tone: 'sky',
     },
 ]
