@@ -4,6 +4,8 @@ import styles from './Work.module.css'
 
 const Preview = ({ project }) => {
     const [isOpen, setIsOpen] = useState(false)
+    const isPhone = window.matchMedia('(max-width: 599px)').matches
+    const captureImages = project.capture?.[isPhone ? 'phone' : 'wide'] ?? []
     const openLabel = project.embedUrl ? 'Try it here' : 'Scroll through it here'
 
     return (
@@ -19,13 +21,24 @@ const Preview = ({ project }) => {
                     referrerPolicy="no-referrer"
                 />
             )}
-            {isOpen && project.fullImage && (
+            {isOpen && project.capture && (
                 <div className={styles.open} tabIndex={0} role="region" aria-label={`${project.title}, full page`}>
-                    <img src={project.fullImage} alt={`Full page capture of ${project.title}`} />
+                    {captureImages.map((image, index) => (
+                        <img key={image.src} {...image} loading="lazy" alt={index === 0 ? `Full page capture of ${project.title}` : ''} />
+                    ))}
                 </div>
             )}
             {!isOpen && (
-                <img className={styles.cover} src={project.image} alt={project.imageAlt} width="1440" height="810" loading="lazy" />
+                <img
+                    className={styles.cover}
+                    src={`${project.image}-1424.webp`}
+                    srcSet={`${project.image}-720.webp 720w, ${project.image}-1424.webp 1424w`}
+                    sizes="(min-width: 1000px) 45vw, 92vw"
+                    alt={project.imageAlt}
+                    width="1424"
+                    height="801"
+                    loading="lazy"
+                />
             )}
             <div>
                 <button className="btn" type="button" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>

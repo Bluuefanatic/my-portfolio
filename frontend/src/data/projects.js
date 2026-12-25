@@ -1,6 +1,7 @@
 // Large colour bands, previewed in place with no outbound link.
 // `embedUrl` opens the live page in a frame (the site must allow framing);
-// `fullImage` opens a scrollable capture for sites that block framing.
+// `capture` opens a scrollable capture for sites that block framing.
+// `image` is a base path: `-720.webp` and `-1424.webp` files must exist.
 export const featuredProjects = [
     {
         id: 'chicken-republic',
@@ -9,7 +10,7 @@ export const featuredProjects = [
             'Corporate site for the Food Concepts restaurant brands, built from Figma. Editors manage brand stories, investor pages and more through a CMS.',
         tech: 'Next.js, TypeScript, Payload CMS, Playwright',
         embedUrl: 'https://food-concepts-website.vercel.app/chicken-republic',
-        image: '/projects/chicken-republic.jpg',
+        image: '/projects/chicken-republic',
         imageAlt: 'Chicken Republic home page with the headline Good food. Great moments. Every time.',
         tone: 'sun',
     },
@@ -19,8 +20,20 @@ export const featuredProjects = [
         description:
             'The public site for MarketEdge’s CRM, rebuilt from a new Figma: landing, pricing, demo booking and a page for each product module, then a responsive and accessibility pass.',
         tech: 'React, TypeScript, design tokens',
-        fullImage: '/projects/mecic-full.webp',
-        image: '/projects/mecic.jpg',
+        capture: {
+            wide: [{ src: '/projects/mecic-full.webp', width: 1264, height: 11535 }],
+            phone: [
+                { src: '/projects/mecic-phone-1.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-2.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-3.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-4.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-5.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-6.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-7.webp', width: 640, height: 4200 },
+                { src: '/projects/mecic-phone-8.webp', width: 640, height: 4138 },
+            ],
+        },
+        image: '/projects/mecic',
         imageAlt: 'MECIC landing page with the headline The CRM Built for African Enterprise Growth',
         tone: 'sky',
     },
