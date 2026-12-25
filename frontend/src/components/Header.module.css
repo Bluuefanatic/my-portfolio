@@ -20,7 +20,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 24px;
+  gap: 0 clamp(14px, 4vw, 24px);
 }
 
 .nav a:hover {

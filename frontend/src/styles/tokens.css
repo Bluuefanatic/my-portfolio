@@ -8,7 +8,8 @@
   --sky: #b9d4ff;
   --field-border: #8a6f63;
   --error: #b3121d;
-  --gutter: max(16px, 4vw);
+  /* Side padding; past 1600px it grows so content stops widening. */
+  --gutter: max(16px, 4vw, (100vw - 1600px) / 2);
 }
 
 [data-theme="dark"] {

@@ -1,6 +1,6 @@
 import styles from './Hero.module.css'
 
-// Decorative: a form drawn like a measured design spec.
+// Decorative, hidden on phones: a form drawn like a measured design spec.
 const SpecCard = () => (
     <div className={styles.spec} role="img" aria-label="A visit booking form marked up with design measurements">
         <div className={styles.across}><i />440<i /></div>
@@ -14,6 +14,7 @@ const SpecCard = () => (
             <div className={styles.send}>Send invite</div>
         </div>
         <div className={styles.down}><i />336<i /></div>
+        <p className={styles.caption}>Illustration of a design spec, not a live form</p>
     </div>
 )
 

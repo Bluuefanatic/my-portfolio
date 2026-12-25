@@ -6,7 +6,7 @@
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(64px, 12.6vw, 220px);
+  font-size: clamp(56px, 17vw, 96px);
   line-height: 0.84;
   font-weight: 900;
   font-stretch: 70%;
@@ -59,6 +59,12 @@
 
 .across i { height: 1px; }
 .down i { width: 1px; }
+
+.caption {
+  grid-column: 1;
+  margin: 0;
+  font-weight: 500;
+}
 
 .card {
   grid-column: 1;
@@ -117,4 +123,12 @@
   font-size: 16px;
   border-radius: 6px;
   padding: 12px;
+}
+
+@media (max-width: 599px) {
+  .spec { display: none; }
+}
+
+@media (min-width: 600px) {
+  .hero h1 { font-size: clamp(96px, 12.6vw, 220px); }
 }
